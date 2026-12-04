@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">窥镜 PeekScope</string>
+    <string name="intro_title">你的手机，别的 App 能看到什么？</string>
+    <string name="intro_body">广告商不需要知道你的名字，就能认出你。\n\n时区、电量、屏幕参数、传感器清单……每一条信息看似无害，但组合起来就能形成独一无二的「设备指纹」，在网上一路跟随你。\n\n窥镜用第三方 App 完全相同的公开接口，把这些数据原样展示给你，并解释它们为什么重要。</string>
+    <string name="privacy_pledge">🔒 隐私承诺：本应用没有申请任何网络权限（INTERNET）。这意味着安卓系统从底层就禁止它联网——你在这里看到的一切，只能留在你的屏幕上，永远无法被上传、同步或分享。没有账户，没有统计，没有联网能力。</string>
+</resources>
