@@ -14,6 +14,7 @@ import com.geekhub.peekscope.model.SignalCard
 import com.geekhub.peekscope.model.SignalItem
 import java.net.NetworkInterface
 import java.text.SimpleDateFormat
+import java.util.Collections
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
@@ -158,20 +159,60 @@ object PassiveProviders {
         "本地网络接口", "🛜",
         "不申请任何权限就能读到本机 IP。局域网 IP 暴露你在哪个网段；出现虚拟网卡说明你可能开着 VPN。",
     ) { _ ->
-        buildList {
-            NetworkInterface.getNetworkInterfaces()?.asSequence()?.filter { it.isUp && !it.isLoopback }?.forEach { ni ->
-                val ips = ni.inetAddresses.asSequence()
-                    .filter { !it.isLoopbackAddress }
-                    .joinToString("  ") { it.hostAddress ?: "" }
-                if (ips.isNotEmpty())
-                    add(SignalItem(ni.name, ips, when {
-                        ni.isVirtual -> "虚拟网卡：你可能正在使用 VPN"
-                        ni.name.startsWith("wlan") -> "Wi-Fi 接口，局域网 IP"
-                        ni.name.startsWith("rmnet") || ni.name.startsWith("ccmni") -> "蜂窝数据接口"
-                        else -> null
-                    }))
+        val out = mutableListOf<SignalItem>()
+        var failure: String? = null
+
+        fun collect(name: String, ni: NetworkInterface, label: String?) {
+            val ips = Collections.list(ni.inetAddresses)
+                .filter { !it.isLoopbackAddress }
+                .joinToString("  ") { it.hostAddress ?: "" }
+            if (ips.isNotEmpty()) out.add(SignalItem(name, ips, label))
+        }
+
+        try {
+            val all = NetworkInterface.getNetworkInterfaces()
+            if (all != null) {
+                for (ni in Collections.list(all)) {
+                    try {
+                        if (!ni.isUp || ni.isLoopback) continue
+                        collect(ni.name, ni, when {
+                            ni.isVirtual -> "虚拟网卡：你可能正在使用 VPN"
+                            ni.name.startsWith("wlan") -> "Wi-Fi 接口，局域网 IP"
+                            ni.name.startsWith("rmnet") || ni.name.startsWith("ccmni") -> "蜂窝数据接口"
+                            else -> null
+                        })
+                    } catch (_: Throwable) {
+                        // 单个网卡读取失败不影响其它网卡
+                    }
+                }
+            }
+        } catch (t: Throwable) {
+            failure = t.javaClass.simpleName + (t.message?.let { ": $it" } ?: "")
+        }
+
+        // 兜底：部分系统/ROM 会限制枚举，改按常见接口名逐个查
+        if (out.isEmpty()) {
+            for (name in listOf("wlan0", "wlan1", "rmnet0", "rmnet_data0", "eth0", "tun0")) {
+                try {
+                    val ni = NetworkInterface.getByName(name) ?: continue
+                    if (!ni.isUp) continue
+                    collect("$name（按名称查询）", ni, "系统未返回完整列表时的兜底结果")
+                } catch (_: Throwable) {
+                }
             }
         }
+
+        if (out.isEmpty()) {
+            out.add(SignalItem(
+                "未读取到可用接口",
+                "系统没有返回任何网卡地址",
+                "常见于飞行模式、仅 VPN 环境，或部分 ROM 对第三方应用限制了网卡枚举。这不代表应用具备联网能力。"
+            ))
+            failure?.let {
+                out.add(SignalItem("枚举异常", it, "异常已被捕获，不影响其它卡片，也不会上传任何内容。"))
+            }
+        }
+        out
     }
 
     /* 9. 剪贴板 */

@@ -248,7 +248,22 @@ class MainActivity : AppCompatActivity() {
 
     private fun fill(card: SignalCard, content: LinearLayout) {
         content.removeAllViews()
-        card.loader(this).forEach { content.addView(itemView(it)) }
+        try {
+            val items = card.loader(this)
+            if (items.isEmpty()) {
+                content.addView(itemView(com.geekhub.peekscope.model.SignalItem(
+                    "暂无数据", "这一项在当前设备上没有返回内容",
+                    "可能是系统限制或当前状态为空，其它卡片不受影响。"
+                )))
+            } else {
+                items.forEach { content.addView(itemView(it)) }
+            }
+        } catch (t: Throwable) {
+            content.addView(itemView(com.geekhub.peekscope.model.SignalItem(
+                "读取失败", t.javaClass.simpleName + ": " + (t.message ?: "未知错误"),
+                "异常已被捕获，应用不会崩溃，也不会上传任何内容。"
+            )))
+        }
     }
 
     /* ---------- 信号条目视图 ---------- */

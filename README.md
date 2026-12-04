@@ -86,19 +86,19 @@
 
 要求 **Android 8.0（API 26）及以上**。
 
-方式一：从 [Releases](https://github.com/zzh-hui/PeekScope/releases/latest) 下载 `PeekScope-1.0.0.apk`（约 4.5 MB），安装时需允许「安装未知来源应用」。
+方式一：从 [Releases](https://github.com/zzh-hui/PeekScope/releases/latest) 下载 `PeekScope-1.0.1.apk`（约 4.5 MB），安装时需允许「安装未知来源应用」。
 
 方式二：adb 安装。
 
 ```bash
-adb install PeekScope-1.0.0.apk
+adb install PeekScope-1.0.1.apk
 ```
 
 下载后建议校验文件完整性：
 
 ```bash
-sha256sum PeekScope-1.0.0.apk
-# 11b85e9e01d7663f2b8ac7627a288eea2e96c2b56774c8c2ff11dccae8e31a0c
+sha256sum PeekScope-1.0.1.apk
+# 111f942108a5ec477996ebd3bd84dbbfe5201078ecba2148b57289b1556505fa
 ```
 
 > 当前 release 包使用 debug 签名，便于个人安装测试。本应用**不允许上架任何应用商店**，详见文末[使用条款](#使用条款)。
