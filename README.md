@@ -1,5 +1,9 @@
 # 窥镜 PeekScope
 
+[![Release](https://img.shields.io/github/v/release/zzh-hui/PeekScope?label=release)](https://github.com/zzh-hui/PeekScope/releases/latest)
+![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84)
+![No Network](https://img.shields.io/badge/INTERNET-none-critical)
+
 > 你的手机，别的 App 能看到什么？
 
 窥镜是一款安卓隐私透视工具。它用**和第三方 App 完全相同的公开接口**，把本机那些平时看不见、却在被持续读取的信息原样摊开给你看：设备指纹、传感器清单、精确定位、通讯录、剪贴板……每一条都注明「它为什么重要」。
@@ -82,7 +86,7 @@
 
 要求 **Android 8.0（API 26）及以上**。
 
-方式一：直接安装仓库根目录提供的 `PeekScope-1.0.0.apk`（约 4.5 MB），安装时需允许「安装未知来源应用」。
+方式一：从 [Releases](https://github.com/zzh-hui/PeekScope/releases/latest) 下载 `PeekScope-1.0.0.apk`（约 4.5 MB），安装时需允许「安装未知来源应用」。
 
 方式二：adb 安装。
 
@@ -90,7 +94,14 @@
 adb install PeekScope-1.0.0.apk
 ```
 
-> 当前 release 包使用 debug 签名，便于自行安装测试；如需上架应用商店，请替换为你自己的正式签名。
+下载后建议校验文件完整性：
+
+```bash
+sha256sum PeekScope-1.0.0.apk
+# 11b85e9e01d7663f2b8ac7627a288eea2e96c2b56774c8c2ff11dccae8e31a0c
+```
+
+> 当前 release 包使用 debug 签名，便于个人安装测试。本应用**不允许上架任何应用商店**，详见文末[使用条款](#使用条款)。
 
 ## 构建
 
