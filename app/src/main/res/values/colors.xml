@@ -11,4 +11,8 @@
     <color name="value_bg">#F3F4F6</color>
     <color name="note_bg">#EEF2FF</color>
     <color name="danger_soft">#FEF2F2</color>
+    <color name="demo">#0891B2</color>          <!-- 实战演示：青 -->
+    <color name="header_bg">#1E1B4B</color>
+    <color name="pledge_bg">#EEF6EF</color>
+    <color name="pledge_text">#1B5E20</color>
 </resources>

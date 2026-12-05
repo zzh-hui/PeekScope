@@ -18,7 +18,7 @@ object AdvancedProviders {
 
     /* WebView 指纹 */
     private fun webViewFingerprint() = SignalCard(
-        "WebView 浏览器指纹", "🕸️",
+        "WebView 浏览器指纹", "monitor",
         "内嵌网页（WebView）里的 User-Agent 会完整暴露设备型号和系统版本——嵌着网页的 App 就是这么被识别的。",
     ) { ctx ->
         return@SignalCard try {
@@ -36,7 +36,7 @@ object AdvancedProviders {
 
     /* 安装包探测 */
     private fun installedAppProbing() = SignalCard(
-        "热门 App 探测", "🔍",
+        "热门 App 探测", "apps",
         "逐个试探「能否打开某 App 的专属链接」，就能在你未授权的情况下推断出装了哪些 App。试试你的手机能被猜中几个？",
     ) { ctx ->
         val targets = mapOf(
@@ -59,7 +59,7 @@ object AdvancedProviders {
 
     /* ANDROID_ID 持久性 */
     private fun androidIdPersistence() = SignalCard(
-        "标识符的持久性", "♻️",
+        "标识符的持久性", "shield",
         "同一个 ANDROID_ID 在卸载重装后依然不变（仅恢复出厂才重置）——对比 iOS 的 IDFA/vendor ID，安卓跟踪更容易。",
     ) { ctx ->
         val id = android.provider.Settings.Secure.getString(
@@ -73,7 +73,7 @@ object AdvancedProviders {
 
     /* 安装来源 */
     private fun packageInstallerInfo() = SignalCard(
-        "App 安装来源", "📥",
+        "App 安装来源", "file",
         "每个 App 都能查到「自己是从哪个商店装的」——侧载用户是特殊画像群体（更容易推送高风险广告）。",
     ) { ctx ->
         val installer = if (Build.VERSION.SDK_INT >= 30)
@@ -87,7 +87,7 @@ object AdvancedProviders {
 
     /* 时区一致性 */
     private fun timezoneConsistency() = SignalCard(
-        "时间一致性反欺骗", "🕐",
+        "时间一致性反欺骗", "clock",
         "系统时间、时区、NTP 校准的差异能戳穿「虚拟定位」——反欺诈引擎就是拿这些做交叉验证的。",
     ) { ctx ->
         val tz = java.util.TimeZone.getDefault()

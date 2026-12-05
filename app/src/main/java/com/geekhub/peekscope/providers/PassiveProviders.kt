@@ -35,7 +35,7 @@ object PassiveProviders {
 
     /* 1. 设备标识 */
     private fun deviceIdentity() = SignalCard(
-        "设备标识", "🪪",
+        "设备标识", "device",
         "ANDROID_ID 是大多数 App 做设备唯一标识的首选：卸载重装不变，恢复出厂才重置。加上品牌型号，你几乎就是「独一无二」的。",
     ) { ctx ->
         val androidId = Settings.Secure.getString(ctx.contentResolver, Settings.Secure.ANDROID_ID) ?: "不可用"
@@ -52,7 +52,7 @@ object PassiveProviders {
 
     /* 2. 系统信息 */
     private fun systemInfo() = SignalCard(
-        "系统信息", "⚙️",
+        "系统信息", "chip",
         "系统版本、内核、CPU 与内存构成硬件画像——广告网络用它判断你的消费能力。",
     ) { ctx ->
         val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager
@@ -71,7 +71,7 @@ object PassiveProviders {
 
     /* 3. 屏幕显示 */
     private fun screenInfo() = SignalCard(
-        "屏幕显示", "📱",
+        "屏幕显示", "screen",
         "分辨率 × 密度 × 刷新率的组合，能把你的手机档次直接暴露给广告商。",
     ) { ctx ->
         val dm = ctx.resources.displayMetrics
@@ -85,7 +85,7 @@ object PassiveProviders {
 
     /* 4. 区域与语言 */
     private fun localeInfo() = SignalCard(
-        "区域与语言", "🌐",
+        "区域与语言", "globe",
         "时区 + 语言 + 地区的组合，不用定位权限也能推断出你住在哪。",
     ) { ctx ->
         val tags = android.os.LocaleList.getDefault().toLanguageTags()
@@ -99,7 +99,7 @@ object PassiveProviders {
 
     /* 5. 电池与电源 */
     private fun batteryInfo() = SignalCard(
-        "电池与电源", "🔋",
+        "电池与电源", "battery",
         "电量百分比是极好的短周期指纹：几台设备同时在线，电量变化曲线可以对齐到同一个人。",
     ) { ctx ->
         val i = ctx.registerReceiver(null, android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED))
@@ -127,7 +127,7 @@ object PassiveProviders {
 
     /* 6. 存储 */
     private fun storageInfo() = SignalCard(
-        "存储空间", "💾",
+        "存储空间", "storage",
         "总容量几乎不变、剩余量缓慢变化——是稳定的长周期指纹成分。",
     ) { ctx ->
         val stat = StatFs(Environment.getDataDirectory().path)
@@ -140,7 +140,7 @@ object PassiveProviders {
 
     /* 7. 传感器清单 */
     private fun sensorList() = SignalCard(
-        "传感器清单", "🧭",
+        "传感器清单", "sensor",
         "读传感器原始数据完全不需要权限！清单里有没有气压计、有几颗辅助传感器，都在缩小你的设备范围。",
     ) { ctx ->
         val sm = ctx.getSystemService(Context.SENSOR_SERVICE) as SensorManager
@@ -156,7 +156,7 @@ object PassiveProviders {
 
     /* 8. 本地网络 */
     private fun networkLocal() = SignalCard(
-        "本地网络接口", "🛜",
+        "本地网络接口", "network",
         "不申请任何权限就能读到本机 IP。局域网 IP 暴露你在哪个网段；出现虚拟网卡说明你可能开着 VPN。",
     ) { _ ->
         val out = mutableListOf<SignalItem>()
@@ -217,7 +217,7 @@ object PassiveProviders {
 
     /* 9. 剪贴板 */
     private fun clipboardInfo() = SignalCard(
-        "剪贴板", "📋",
+        "剪贴板", "clipboard",
         "Android 10 之前后台 App 也能读你的剪贴板；现在虽限制到前台焦点窗口，但「你复制了什么」依然高价值——比如刚粘贴的收货地址。",
     ) { ctx ->
         val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
@@ -232,7 +232,7 @@ object PassiveProviders {
 
     /* 10. 运行时间 */
     private fun uptimeInfo() = SignalCard(
-        "开机与运行时间", "⏱️",
+        "开机与运行时间", "clock",
         "「上次开机时间」是个很稳的指纹锚点——重启之前，它精确对应你一次具体的开机操作。",
     ) { _ ->
         val elapsed = SystemClock.elapsedRealtime()
@@ -246,7 +246,7 @@ object PassiveProviders {
 
     /* 11. 硬件特性 */
     private fun hardwareFeatures() = SignalCard(
-        "硬件能力清单", "🧩",
+        "硬件能力清单", "puzzle",
         "有没有 NFC、指纹、几颗摄像头、支不支持 5G——不需要权限就能问一遍。设备档次画像直接成型。",
     ) { ctx ->
         val pm = ctx.packageManager
@@ -261,7 +261,7 @@ object PassiveProviders {
 
     /* 12. 显示偏好 */
     private fun displayPrefs() = SignalCard(
-        "显示与交互偏好", "🅰️",
+        "显示与交互偏好", "sliders",
         "字体大小、动画缩放这类「无障碍偏好」可以无权限读取——个性化的设置组合特别容易形成独特指纹。",
     ) { ctx ->
         val font = Settings.System.getFloat(ctx.contentResolver, Settings.System.FONT_SCALE, 1f)
@@ -272,5 +272,5 @@ object PassiveProviders {
         )
     }
 
-    private fun yes(b: Boolean) = if (b) "支持 ✓" else "不支持 ✗"
+    private fun yes(b: Boolean) = if (b) "支持 " else "不支持 "
 }
